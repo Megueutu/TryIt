@@ -118,7 +118,7 @@ const copyText = () => run(async () => {
 .preview { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; height: min(560px, calc(100dvh - 200px)); overflow: hidden; padding: var(--s5); background: var(--surface-muted); }
 .preview img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--r-sm); box-shadow: 0 0 0 1px var(--shade); }
 .checker img { background: repeating-conic-gradient(#d8d5cc 0 25%, #fffdf6 0 50%) 0 0 / 20px 20px; }
-.options { display: grid; align-content: start; gap: var(--s4); padding: var(--s4) var(--s5); overflow-y: auto; }
+.options { display: grid; grid-auto-rows: max-content; align-content: start; gap: var(--s4); padding: var(--s4) var(--s5); overflow-y: auto; }
 .more { display: grid; justify-items: start; margin: -8px -14px 0; }
 .foot { flex: none; display: flex; justify-content: flex-end; gap: var(--s3); padding: var(--s3) var(--s5) calc(var(--s4) + var(--safe-b)); }
 @media (max-width: 799px) {

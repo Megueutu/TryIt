@@ -94,7 +94,7 @@ function drop(event: DragEvent) {
 </template>
 
 <style scoped>
-.body { display: grid; gap: var(--s6); overflow-y: auto; padding: var(--s2) var(--s5) calc(var(--s6) + var(--safe-b)); }
+.body { display: grid; grid-auto-rows: max-content; gap: var(--s6); overflow-y: auto; padding: var(--s2) var(--s5) calc(var(--s6) + var(--safe-b)); }
 .templates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
 .template { display: grid; align-content: start; gap: 2px; padding: var(--s3); border: var(--stroke) solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: 0 3px 0 var(--edge); transition: transform var(--fast), box-shadow var(--fast), background-color var(--fast); }
 .template:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }

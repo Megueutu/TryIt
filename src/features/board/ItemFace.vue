@@ -4,7 +4,7 @@ import { computed } from 'vue'
 import { list, theme } from '@/app/store'
 import { assets } from '@/data/images'
 import { mix, readableOn } from '@/domain/color'
-import { arrange, BELOW_HEIGHT, cardRadius, cardSize, fitText, labelPlacement, labelStrip } from '@/domain/geometry'
+import { arrange, BELOW_BLEED, BELOW_HEIGHT, cardRadius, cardSize, fitText, labelBelow, labelPlacement, labelStrip } from '@/domain/geometry'
 import type { Item } from '@/domain/model'
 import { cardStyleOf, formatValue } from '@/domain/operations'
 
@@ -50,6 +50,7 @@ const badge = computed(() => {
 })
 const inner = computed(() => ({ w: size.value.w - stroke.value * 2, h: size.value.h - stroke.value * 2 }))
 const strip = computed(() => (label.value === 'overlay' ? labelStrip(props.item.name, inner.value.w - 8, size.value.h) : undefined))
+const below = computed(() => (label.value === 'below' ? labelBelow(props.item.name, size.value.w) : undefined))
 const title = computed(() => fitText(props.item.name || 'Sem nome', inner.value.w - 10, inner.value.h - 8, 12, 22))
 </script>
 
@@ -76,7 +77,10 @@ const title = computed(() => fitText(props.item.name || 'Sem nome', inner.value.
       ><span v-for="(line, index) in strip.lines" :key="index">{{ line }}</span></span>
     </div>
     <span v-if="badge" class="badge num" :class="{ round: style.shape === 'circle' }" :style="{ background: theme.text, color: theme.surface }">{{ badge }}</span>
-    <span v-if="label === 'below'" class="below" :style="{ height: `${BELOW_HEIGHT}px`, color: theme.text }"><span>{{ item.name }}</span></span>
+    <!-- Fora do quadro (no banco) o fundo é o do app: quem está em volta diz a cor em `--card-ink`. -->
+    <span
+      v-if="below" class="below" :style="{ height: `${BELOW_HEIGHT}px`, marginInline: `-${BELOW_BLEED}px`, fontSize: `${below.size}px`, color: `var(--card-ink, ${theme.text})` }"
+    ><span v-for="(line, index) in below.lines" :key="index">{{ line }}</span></span>
   </div>
 </template>
 
@@ -93,8 +97,8 @@ const title = computed(() => fitText(props.item.name || 'Sem nome', inner.value.
   position: absolute; inset: auto 0 0; padding: 0 4px; display: grid; align-content: center; text-align: center; line-height: 15px; font-weight: 600; letter-spacing: -.02em;
 }
 .overlay span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.below { display: block; padding-top: 4px; text-align: center; font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: -.015em; }
-.below span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.below { display: block; padding-top: 4px; text-align: center; line-height: 16px; font-weight: 600; letter-spacing: -.015em; }
+.below span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .badge {
   position: absolute; top: -5px; right: -5px; max-width: calc(100% + 4px); height: 20px; padding: 0 6px; border-radius: 6px; overflow: hidden;
   text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 700; letter-spacing: -.01em;

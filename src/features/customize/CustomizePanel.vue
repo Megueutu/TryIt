@@ -28,6 +28,6 @@ import TiersTab from './TiersTab.vue'
 <style scoped>
 .head { display: flex; align-items: center; flex: none; padding: var(--s2) var(--s2) var(--s1) var(--s4); }
 .tabs { flex: none; padding: 0 var(--s4) var(--s3); }
-.body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s5); padding: var(--s1) var(--s4) var(--s8); }
+.body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-auto-rows: max-content; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s5); padding: var(--s1) var(--s4) var(--s8); }
 @media (max-width: 899px) { .head { padding-top: 0; } }
 </style>

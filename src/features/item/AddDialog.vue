@@ -82,7 +82,7 @@ function blank(close: () => void) {
 
 <style scoped>
 .form { display: flex; flex-direction: column; min-height: 0; }
-.body { display: grid; gap: var(--s4); overflow-y: auto; padding: var(--s2) var(--s5) var(--s4); }
+.body { display: grid; grid-auto-rows: max-content; gap: var(--s4); overflow-y: auto; padding: var(--s2) var(--s5) var(--s4); }
 .drop { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 128px; border: 2px dashed var(--line); border-radius: var(--r-lg); transition: background-color var(--fast); }
 .drop svg { margin-bottom: var(--s1); }
 .drop.over { background: var(--action); color: var(--on-action); }

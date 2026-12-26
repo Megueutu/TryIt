@@ -51,7 +51,7 @@ function confirmWipe(event: Event, close: () => void) {
 </template>
 
 <style scoped>
-.body { display: grid; gap: var(--s5); overflow-y: auto; padding: var(--s2) var(--s5) calc(var(--s6) + var(--safe-b)); }
+.body { display: grid; grid-auto-rows: max-content; gap: var(--s5); overflow-y: auto; padding: var(--s2) var(--s5) calc(var(--s6) + var(--safe-b)); }
 .data { display: grid; gap: var(--s3); padding-top: var(--s4); border-top: 1px solid var(--line-soft); }
 .data .row { gap: var(--s3); }
 @media (max-width: 599px) { .body { padding-inline: var(--s4); } }

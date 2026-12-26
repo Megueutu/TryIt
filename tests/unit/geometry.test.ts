@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { contrast, hexToHsv, hsvToHex, normalizeHex, readableOn } from '@/domain/color'
-import { arrange, fitText, flow, labelStrip, placeImage, textWidth } from '@/domain/geometry'
+import { arrange, fitText, flow, labelBelow, labelStrip, placeImage, textWidth } from '@/domain/geometry'
 import { History } from '@/domain/history'
 import { PALETTES, paletteColor } from '@/domain/themes'
 
@@ -57,6 +57,12 @@ describe('texto que cabe', () => {
     const { lines } = fitText('O Senhor dos Anéis: A Sociedade do Anel, versão estendida', 66, 66, 12, 22)
     expect(lines.length * 12 * 1.12).toBeLessThanOrEqual(66)
     expect(lines.at(-1)).toMatch(/…$/)
+  })
+
+  it('nome embaixo encolhe antes de partir a palavra e para em duas linhas', () => {
+    expect(labelBelow('Pudim', 96)).toEqual({ size: 13, lines: ['Pudim'] })
+    expect(labelBelow('Brigadeiro', 60)).toEqual({ size: 12, lines: ['Brigadeiro'] })
+    expect(labelBelow('O Senhor dos Anéis: A Sociedade do Anel', 72).lines).toHaveLength(2)
   })
 
   it('faixa do nome usa uma linha, encolhe, e só então usa duas', () => {

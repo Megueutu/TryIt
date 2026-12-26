@@ -116,7 +116,7 @@ onMounted(async () => {
 <style scoped>
 .head { display: flex; align-items: center; flex: none; padding: var(--s2) var(--s2) var(--s1); }
 .head .caption { padding-left: var(--s2); }
-.body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s5); padding: var(--s1) var(--s4) var(--s8); }
+.body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-auto-rows: max-content; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s5); padding: var(--s1) var(--s4) var(--s8); }
 .preview { display: grid; place-items: center; min-height: 184px; padding: var(--s4); border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px var(--line-soft); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -4px; }
 .chip { flex: 1 1 0; min-width: min-content; max-width: 100%; min-height: 36px; padding: 0 10px; border: var(--stroke) solid var(--line); border-radius: 8px; background: var(--surface); font-size: 14px; line-height: 20px; font-weight: 700; text-align: center; transition: transform var(--fast); }

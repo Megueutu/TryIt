@@ -22,7 +22,7 @@ import { openMenu } from './menu'
 import { isNarrow, settings } from './settings'
 import { handleKey } from './shortcuts'
 import SidePanel from './SidePanel.vue'
-import { list, selection, ui } from './store'
+import { list, selection, theme, ui } from './store'
 import TopBar from './TopBar.vue'
 
 const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
@@ -83,7 +83,8 @@ onBeforeUnmount(() => { for (const [name, listener] of Object.entries(listeners)
   <div v-if="ui.ready" class="app">
     <TopBar />
     <main class="stage" :class="{ side: settings.poolSide === 'side' && !isNarrow }">
-      <div class="board">
+      <!-- A cor fica aqui também: o vão da barra de rolagem não pega o fundo de quem rola. -->
+      <div class="board" :style="{ background: theme.background }">
         <Board :matches="matches" />
         <Transition name="bar"><SelectionBar v-if="selecting" /></Transition>
       </div>

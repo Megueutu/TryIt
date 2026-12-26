@@ -76,7 +76,7 @@ function clearSearch() {
 .search .input { padding-inline: 32px 8px; min-height: var(--control); }
 .clear { position: absolute; right: 0; top: 0; bottom: 0; width: 34px; display: grid; place-items: center; color: var(--text-2); }
 .body { position: relative; min-height: 0; }
-.items { position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; min-height: 104px; max-height: min(34dvh, 300px); overflow-y: auto; overscroll-behavior: contain; padding: 8px var(--s4) var(--s4); }
+.items { --card-ink: var(--text); position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; min-height: 104px; max-height: min(34dvh, 300px); overflow-y: auto; overscroll-behavior: contain; padding: 8px var(--s4) var(--s4); }
 .side .head { flex-wrap: wrap; padding: var(--s3) var(--s3) var(--s2) var(--s4); }
 .side .head h2 { order: -2; }
 .side .head > .btn.icon { order: -1; }

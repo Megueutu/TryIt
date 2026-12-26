@@ -2,7 +2,7 @@
 import { assets } from '@/data/images'
 import { mix, readableOn } from '@/domain/color'
 import {
-  arrange, BADGE_HEIGHT, BELOW_HEIGHT, cardRadius, cardSize, fitText, flow, LABEL_FONT, labelPlacement, labelStrip, placeImage, rowPadding, type Rect,
+  arrange, BADGE_HEIGHT, BELOW_BLEED, BELOW_HEIGHT, cardRadius, cardSize, fitText, flow, labelBelow, labelPlacement, labelStrip, placeImage, rowPadding, type Rect,
 } from '@/domain/geometry'
 import type { Id, Item, TierList } from '@/domain/model'
 import { cardStyleOf, formatValue, usedAssets } from '@/domain/operations'
@@ -57,7 +57,7 @@ function ellipsize(ctx: Ctx, text: string, width: number): string {
   return `${letters.join('').trimEnd()}…`
 }
 
-function wrap(measure: (text: string) => number, text: string, width: number, maxLines = Infinity): string[] {
+function wrap(measure: (text: string) => number, text: string, width: number): string[] {
   const lines: string[] = []
   for (const paragraph of text.split('\n')) {
     let line = ''
@@ -74,8 +74,7 @@ function wrap(measure: (text: string) => number, text: string, width: number, ma
     }
     lines.push(line)
   }
-  if (lines.length <= maxLines) return lines
-  return [...lines.slice(0, maxLines - 1), lines.slice(maxLines - 1).join(' ')]
+  return lines
 }
 
 function drawLines(ctx: Ctx, lines: string[], x: number, cy: number, lineHeight: number): void {
@@ -185,10 +184,10 @@ function drawCard(ctx: Ctx, list: TierList, theme: ResolvedTheme, pictures: Pict
   ctx.textAlign = 'center'
 
   if (label === 'below') {
-    setFont(ctx, 600, LABEL_FONT, theme.family, -0.015)
+    const { size, lines } = labelBelow(item.name, w)
+    setFont(ctx, 600, size, theme.family, -0.015)
     ctx.fillStyle = theme.text
-    const lines = wrap((text) => ctx.measureText(text).width, item.name, w, 2).map((line) => ellipsize(ctx, line, w))
-    lines.forEach((line, index) => ctx.fillText(line, cx, baseline(ctx, y + h + 4 + 8 + index * 16)))
+    lines.map((line) => ellipsize(ctx, line, w + BELOW_BLEED * 2)).forEach((line, index) => ctx.fillText(line, cx, baseline(ctx, y + h + 4 + 8 + index * 16)))
   }
 
   const field = list.fields.find((entry) => entry.id === style.badge)

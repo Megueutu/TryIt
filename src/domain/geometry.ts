@@ -159,6 +159,17 @@ export function labelStrip(name: string, width: number, cardHeight: number): Str
   return { size, lines: [first, rest.join(' ')], height: 36 }
 }
 
+/** Sobra de cada lado do nome embaixo do cartão, para a palavra que passa um triz da largura. */
+export const BELOW_BLEED = 4
+
+/** Nome embaixo do cartão: até duas linhas, menor antes de partir palavra. */
+export function labelBelow(name: string, width: number): FittedText {
+  const longest = Math.max(...name.trim().split(/\s+/).map((word) => textWidth(word, 1)))
+  const size = longest * LABEL_FONT <= width ? LABEL_FONT : LABEL_FONT - 1
+  const [first = '', ...rest] = wrapText(name, width, size)
+  return { size, lines: rest.length ? [first, rest.join(' ')] : [first] }
+}
+
 /** Raio de dentro acompanha o de fora. */
 export function cardRadius(theme: { radius: number; cardGap: number }): number {
   return theme.radius ? Math.max(6, theme.radius - theme.cardGap) : 0
