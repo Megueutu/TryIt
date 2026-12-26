@@ -33,6 +33,25 @@ export const SCENES = {
     await page.getByRole('button', { name: 'Argila' }).click()
     await page.locator('aside .body').evaluate((body) => { body.scrollTop = body.scrollHeight })
   },
+  // Lista escura no app claro, com o nome fora do cartão.
+  'mar-circulo': async (page) => {
+    await press(page, 'Personalizar')
+    await page.getByText('Tema', { exact: true }).click()
+    await page.getByRole('button', { name: 'Mar', exact: true }).click()
+    await page.getByText('Placa', { exact: true }).click()
+    await page.getByText('Cartão', { exact: true }).click()
+    await page.getByTitle('Círculo').click()
+    await page.keyboard.press('Escape')
+  },
+  'classico-retrato': async (page) => {
+    await press(page, 'Personalizar')
+    await page.getByText('Tema', { exact: true }).click()
+    await page.getByRole('button', { name: 'Clássico', exact: true }).click()
+    await page.getByText('Faixa', { exact: true }).click()
+    await page.getByText('Cartão', { exact: true }).click()
+    await page.getByText('Embaixo', { exact: true }).click()
+    await page.getByTitle('Retrato').click()
+  },
   cartao: async (page) => { await press(page, 'Personalizar'); await page.getByText('Cartão', { exact: true }).click() },
   campos: async (page) => { await press(page, 'Personalizar'); await page.getByText('Campos', { exact: true }).click(); await page.getByRole('button', { name: /^Tipo/ }).click() },
   menu: async (page, { touch }) => { if (touch) await press(page, 'Mais opções'); else await card(page, 'Coxinha').click({ button: 'right' }) },

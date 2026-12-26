@@ -66,7 +66,7 @@ function inspect(touch) {
   const seen = new Set()
   while (walker.nextNode()) {
     const element = walker.currentNode.parentElement
-    if (!walker.currentNode.textContent.trim() || seen.has(element) || !visible(element) || element.closest('svg, .face, option')) continue
+    if (!walker.currentNode.textContent.trim() || seen.has(element) || !visible(element) || (element.closest('svg, .face, option') && !element.closest('.below'))) continue
     seen.add(element)
     const style = getComputedStyle(element)
     const size = Number.parseFloat(style.fontSize)
