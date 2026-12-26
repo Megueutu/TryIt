@@ -1,0 +1,8 @@
+{
+  "name": "@tryit/api",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "deploy": "npx --yes wrangler@4 deploy --config ../wrangler.jsonc"
+  }
+}

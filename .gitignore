@@ -26,3 +26,8 @@ dist-ssr
 .wrangler/
 .dev.vars*
 !.dev.vars.example
+
+# Capturas e relatórios
+.shots/
+test-results/
+playwright-report/
