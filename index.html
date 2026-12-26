@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>TierIt</title>
+    <meta name="description" content="Monte tier lists de qualquer coisa. Cada lista é um arquivo seu, cada item é mais que uma imagem." />
+    <meta name="theme-color" content="#F4EFE4" />
+    <meta name="apple-mobile-web-app-title" content="TierIt" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      // Antes da primeira pintura, para não piscar no tema errado.
+      try {
+        var a = (JSON.parse(localStorage.getItem('tierit:settings') || '{}').appearance) || 'system'
+        document.documentElement.dataset.theme = a === 'noite' || (a === 'system' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'noite' : 'papel'
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>O TierIt precisa de JavaScript para funcionar.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
