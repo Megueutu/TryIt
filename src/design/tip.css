@@ -1,0 +1,7 @@
+.tip {
+  position: fixed; padding: 5px 9px; border: 0; border-radius: 8px; background: var(--text); color: var(--surface);
+  font-size: 13px; line-height: 18px; font-weight: 600; pointer-events: none; max-width: 260px; animation: tip-in var(--fast) var(--ease);
+}
+.tip:popover-open { display: flex; align-items: center; gap: 8px; }
+.tip kbd { height: 18px; min-width: 18px; background: rgb(127 127 127 / .35); color: inherit; }
+@keyframes tip-in { from { opacity: 0; transform: translateY(3px); } }

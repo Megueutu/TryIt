@@ -1,0 +1,67 @@
+/* Espelho do DESIGN.md. Mudou lá, muda aqui. */
+:root {
+  --sage: #b6caa9;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 14px; --r-xl: 20px; --r-full: 999px;
+  --stroke: 2px;
+  --control: 40px;
+  --icon: 18px;
+
+  --fast: 120ms;
+  --base: 220ms;
+  --slow: 420ms;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --spring: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1);
+
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+}
+
+:root, [data-theme='papel'] {
+  color-scheme: light;
+  --bg: #f4efe4;
+  --surface: #fffdf6;
+  --surface-muted: #eee9dd;
+  --surface-press: #e2dccc;
+  --text: #252d28;
+  --text-2: #59635c;
+  --line: #303b33;
+  --line-soft: #d5cebd;
+  --edge: #303b33;
+  --action: #b6caa9;
+  --on-action: #252d28;
+  --focus: #446f59;
+  --danger: #a63d2f;
+  --shade: rgb(48 59 51 / .18);
+  --scrim: rgb(37 45 40 / .42);
+}
+
+[data-theme='noite'] {
+  color-scheme: dark;
+  --bg: #1a1f1b;
+  --surface: #242a25;
+  --surface-muted: #2f3730;
+  --surface-press: #3b443c;
+  --text: #f3eee1;
+  --text-2: #b4bdb3;
+  --line: #5f6e63;
+  --line-soft: #38413a;
+  --edge: #0c0f0d;
+  --action: #b6caa9;
+  --on-action: #1a211c;
+  --focus: #b6caa9;
+  --danger: #f0a08f;
+  --shade: rgb(0 0 0 / .4);
+  --scrim: rgb(8 10 9 / .62);
+}
+
+@media (pointer: coarse) {
+  :root { --control: 48px; }
+}
+
+:root[data-motion='reduced'] {
+  --fast: 0ms; --base: 0ms; --slow: 0ms;
+}
