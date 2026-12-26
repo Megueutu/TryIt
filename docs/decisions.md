@@ -53,3 +53,12 @@
 | 25 | Trocar de framework? | Não. Vue 3, Vite e TypeScript ficam | Já estava no repo e serve | React |
 | 26 | Renomear o Worker `tryit`? | Ainda não. O nome segue até trocar no painel da Cloudflare | O deploy automático está ligado a esse nome | Quebrar a publicação |
 | 27 | Testar com o quê? | Vitest no domínio, Playwright nos fluxos, auditoria visual própria | O checklist de design vira script em vez de boa vontade | Snapshot de pixel (fonte muda entre sistemas) |
+
+## Aprendido testando
+
+| # | Pergunta | Escolha | Por quê | Descartado |
+|---|---|---|---|---|
+| 28 | E se a página fechar no meio do salvamento? | Rascunho no `localStorage` ao sair, recuperado na próxima abertura | O IndexedDB não termina de gravar com a página fechando | Salvar a cada tecla |
+| 29 | Quem segura o ponteiro no arraste? | O `body` | O cartão muda de lugar no DOM ao trocar de tier e levava o gesto junto | Manter o cartão velho escondido |
+| 30 | Rolar na borda durante o arraste? | Só depois de 250ms parado nela | Quem vem do banco cruza a borda de baixo sempre, e o quadro fugia | Rolar na hora |
+| 31 | Quadro e exportação quebram texto igual? | Sim, com largura estimada no domínio | Medir em cada um dava quebras diferentes | `text-wrap` do CSS |

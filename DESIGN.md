@@ -92,6 +92,8 @@ Movimento explica de onde veio e para onde foi. Nada em laço decorativo. Com `p
 - **Cursor** próprio, desenhado em tinta e papel (seta, mão, pegar, segurar, texto). Dá para trocar por "do sistema".
 - **Barra de rolagem** própria: polegar de tinta com contorno de papel. Opções: tátil, fina, do sistema.
 - **Menu de contexto** próprio em item, tier, banco e fundo. `Shift` + botão direito abre o do navegador. No celular, toque longo abre como folha.
+- Aviso: no computador ocupa o vazio ao lado da marca; no celular, logo abaixo da barra de cima. Nunca em cima de botão.
+- Nome no cartão: faixa de 24px, ou 36px quando o nome pede duas linhas. A imagem fica acima da faixa, nunca atrás dela. Texto que não cabe nem no tamanho mínimo termina em reticências.
 - Dica, seletor, controle deslizante, cor, interruptor, diálogo e aviso são nossos. Nada de `alert`, `confirm` ou `<select>` cru.
 
 ## 8. Não fazer

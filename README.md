@@ -1,40 +1,39 @@
-# TryIT
+# TierIt
 
-Laboratório de exercícios de programação em múltiplas linguagens.
+Monte tier list de qualquer coisa, numa página só. Sem conta, sem servidor: a lista é um arquivo seu.
 
-| Workspace | Responsabilidade |
+- **Cada item é um objeto.** Várias imagens, nota, preço, etiquetas, o que você inventar. O que você define na lista vira padrão dos próximos itens.
+- **Tudo muda de cara.** Tiers, cores, textura, fonte, formato do cartão, cursor, barra de rolagem, animação. A prévia é ao vivo.
+- **Exporta** PNG, JPG, WebP, texto e `.tierlist`.
+- **Funciona no dedo, no mouse e no teclado**, e sem internet depois de aberto.
+
+## Rodar
+
+Node.js 22.12 ou mais novo.
+
+```sh
+npm ci
+npm run dev
+```
+
+| Comando | Faz |
 |---|---|
-| `apps/web` | SPA Vue, TypeScript e Vite. Tela única com enunciado, CodeMirror e resultado. |
-| `apps/api` | API Hono para Cloudflare Workers. Seleciona casos, chama o executor e compara a saída. |
-| `packages/contracts` | Tipos da API e metadados de linguagem compartilhados. |
-| `content/exercises` | Enunciados, exemplos e casos adicionais usados pela API. |
+| `npm run check` | Tipos, lint e testes de unidade |
+| `npm run build` | Gera `dist/` |
+| `npm run e2e` | Testes de fluxo no navegador |
+| `npm run audit` | Auditoria visual em 7 larguras de tela |
+| `npm run file -- lista.tierlist` | Confere um arquivo pelo terminal |
 
-A tela compõe as features `exercises`, `editor` e `evaluation`. Os estilos compartilhados ficam em `shared/ui`. A API usa um adaptador Piston. Casos adicionais ficam fora da resposta HTTP, mas são visíveis no repositório.
+## O arquivo `.tierlist`
 
-## Desenvolvimento local
+Um ZIP com `tierlist.json` e a pasta de imagens. Um JSON puro também abre, então dá para escrever uma lista à mão ou pedir para uma IA. Detalhes em [`docs/format.md`](docs/format.md).
 
-Use Node.js 24 LTS.
+## Desenvolver
 
-```sh
-npm ci
-npm run dev:api
-```
+Comece por [`CLAUDE.md`](CLAUDE.md): mapa do código, regras e fluxo, para gente e para IA. Produto em [`docs/spec.md`](docs/spec.md), visual em [`DESIGN.md`](DESIGN.md), arquitetura em [`docs/tech.md`](docs/tech.md), próximos passos em [`docs/roadmap.md`](docs/roadmap.md).
 
-Em outro terminal, execute `npm run dev`. O Vite encaminha `/api` para o Worker local na porta 8787. Use `npm run build` para checar os tipos e gerar os dois builds.
+Push na `main` publica o site na Cloudflare.
 
-Para executar código, copie `apps/api/.dev.vars.example` para `apps/api/.dev.vars` e informe o endereço base da API v2 do Piston e as versões instaladas de Java e JavaScript. Sem essa configuração, o exercício e o editor funcionam e a API retorna indisponibilidade ao executar ou submeter.
+## Licença
 
-## Deploy na Cloudflare
-
-A configuração de produção publica o build Vue como Workers Static Assets e executa a API Hono no mesmo Worker. A SPA e as rotas `/api/*` compartilham a mesma origem.
-
-Com o Wrangler autenticado na conta de destino, execute da raiz:
-
-```sh
-npm ci
-npm run deploy:cloudflare
-```
-
-Para Workers Builds conectado ao GitHub, use a raiz do repositório e Node.js 24. Configure o build como `npm run build` e o deploy como `npm run deploy -w @tryit/api`.
-
-O catálogo e o editor funcionam sem o Piston. A execução depende de uma VM separada, das configurações do executor e de limites de acesso e concorrência. O provisionamento Terraform segue pendente.
+[Apache 2.0](LICENSE)
