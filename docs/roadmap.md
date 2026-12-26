@@ -34,4 +34,5 @@ Estado do trabalho. Terminou, marque. Descobriu, acrescente. A skill `feature-lo
 ## Fora do código
 
 - [ ] Renomear o repositório para `TierIt` (Settings → General → Repository name)
+- [ ] Na Cloudflare: a build de prévia das outras branches falha (a da `main` passa). O registro só aparece no painel. Consertar o comando ou desligar em Settings → Build → Branch control
 - [ ] Na Cloudflare: renomear o Worker, trocar o comando de deploy para `npx wrangler deploy` e apagar `deploy/`
