@@ -26,7 +26,9 @@ test('segura e arrasta do banco para a tier', async ({ page }) => {
   // Devagar de propósito: o cartão muda de lugar no DOM no meio do gesto, que não pode cair.
   await touch.move(from, { x: to.x, y: to.y + 105 }, 20)
   await page.waitForTimeout(400)
-  await touch.move({ x: to.x, y: to.y + 105 }, { x: to.x - 30, y: to.y }, 20)
+  // O quadro pode ter rolado ao cruzar a borda: mede o alvo de novo.
+  const target = await middle(card(page, 'Churros'))
+  await touch.move({ x: to.x, y: to.y + 105 }, { x: target.x - 30, y: target.y }, 20)
   await touch.up()
   await expect.poll(() => names(tier(page, 'B'))).toEqual(['Tapioca', 'Churros', 'Guaraná'])
 })

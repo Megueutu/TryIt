@@ -179,7 +179,11 @@ function begin(start: PointerEvent, onLift: () => void, { onTap, onHold }: Handl
     swallowClick()
     if (cancelled) reset()
     else if (!moved) { reset(); onHold?.() }
-    else void drop()
+    else {
+      pointer.x = event.clientX
+      pointer.y = event.clientY
+      void drop()
+    }
   }
 
   function key(event: KeyboardEvent) {
