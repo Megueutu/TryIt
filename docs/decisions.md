@@ -62,3 +62,4 @@
 | 29 | Quem segura o ponteiro no arraste? | O `body` | O cartão muda de lugar no DOM ao trocar de tier e levava o gesto junto | Manter o cartão velho escondido |
 | 30 | Rolar na borda durante o arraste? | Só depois de 250ms parado nela | Quem vem do banco cruza a borda de baixo sempre, e o quadro fugia | Rolar na hora |
 | 31 | Quadro e exportação quebram texto igual? | Sim, com largura estimada no domínio | Medir em cada um dava quebras diferentes | `text-wrap` do CSS |
+| 32 | Versão do `wrangler`? | Fixa em `deploy/package.json`, com Node 24 no `.node-version` | A mais nova exigia Node 22.19 e quebrou a primeira publicação | `npx wrangler@4` solto |
