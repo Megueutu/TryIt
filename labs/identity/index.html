@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>TierIt, 15 identidades</title>
+<meta name="claude:search" content="Laboratório visual do TierIt, um site de tier list em português. Mostra quinze identidades para a mesma lista de comidas, de gibi e caderno a mapa de metrô e museu. Um botão fixo troca de identidade, um coração marca as favoritas e o quadro funciona: toque num item e depois na tier.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="lab.css">
+<style id="skin"></style>
+</head>
+<body>
+<main id="app"></main>
+
+<div class="lab">
+  <div class="dica" id="dica" role="status" hidden><span></span><button type="button" id="verficha">Ver ficha</button></div>
+  <div class="bar">
+    <button type="button" id="ant" aria-label="Identidade anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="qual" id="qual" aria-haspopup="dialog"><span id="nome">Carregando</span><small id="conta">ver as 15</small></button>
+    <button type="button" class="fav" id="fav" aria-pressed="false" aria-label="Marcar como favorita"><svg viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.300 4.300 4.300 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg></button>
+    <button type="button" class="prox" id="prox">Trocar <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</div>
+
+<dialog class="lista" id="lista" aria-labelledby="lt">
+  <div class="cab"><div class="tit" role="heading" aria-level="2" id="lt">Quinze jeitos de ser o TierIt</div><button type="button" id="fechar">Fechar</button></div>
+  <div class="exp">Mesma lista, mesmos itens. Marque o coração nas que você gostou, copie e cole na conversa.</div>
+  <ul id="todas"></ul>
+  <button type="button" class="copiar" id="copiar">Copiar favoritas</button>
+</dialog>
+
+<script src="lab.js"></script>
+<script src="skins/gibi.js"></script>
+<script src="skins/caderno.js"></script>
+<script src="skins/montanha.js"></script>
+<script src="skins/estante.js"></script>
+<script src="skins/figurinhas.js"></script>
+<script src="skins/cartazista.js"></script>
+<script src="skins/barco.js"></script>
+<script src="skins/fase.js"></script>
+<script src="skins/metro.js"></script>
+<script src="skins/jornal.js"></script>
+<script src="skins/suico.js"></script>
+<script src="skins/riso.js"></script>
+<script src="skins/zine.js"></script>
+<script src="skins/museu.js"></script>
+<script src="skins/fichario.js"></script>
+<script>Lab.start()</script>
+</body>
+</html>
