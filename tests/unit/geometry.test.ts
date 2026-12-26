@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { contrast, hexToHsv, hsvToHex, normalizeHex, readableOn } from '@/domain/color'
-import { arrange, fitFont, flow, placeImage } from '@/domain/geometry'
+import { arrange, fitText, flow, labelStrip, placeImage, textWidth } from '@/domain/geometry'
 import { History } from '@/domain/history'
 import { PALETTES, paletteColor } from '@/domain/themes'
 
@@ -39,9 +39,31 @@ it('quebra linhas como o quadro', () => {
   expect(height).toBe(30)
 })
 
-it('rótulo longo diminui, curto não passa do máximo', () => {
-  expect(fitFont('S', 80, 80)).toBe(30)
-  expect(fitFont('Extraordinário', 80, 80)).toBe(13)
+describe('texto que cabe', () => {
+  it('curto fica grande, longo diminui sem partir palavra', () => {
+    expect(fitText('S', 80, 80, 13, 30)).toEqual({ size: 30, lines: ['S'] })
+    const { size, lines } = fitText('Ok, mas nem tanto', 60, 80, 13, 30)
+    expect(size).toBeGreaterThan(13)
+    expect(lines.join(' ')).toBe('Ok, mas nem tanto')
+  })
+
+  it('palavra impossível é partida no tamanho mínimo', () => {
+    const { size, lines } = fitText('Supercalifragilisticexpialidocious', 60, 80, 13, 30)
+    expect(size).toBe(13)
+    for (const line of lines) expect(textWidth(line, size)).toBeLessThanOrEqual(60)
+  })
+
+  it('texto que não cabe nem no mínimo termina em reticências', () => {
+    const { lines } = fitText('O Senhor dos Anéis: A Sociedade do Anel, versão estendida', 66, 66, 12, 22)
+    expect(lines.length * 12 * 1.12).toBeLessThanOrEqual(66)
+    expect(lines.at(-1)).toMatch(/…$/)
+  })
+
+  it('faixa do nome usa uma linha, encolhe, e só então usa duas', () => {
+    expect(labelStrip('Pudim', 84, 96)).toMatchObject({ size: 13, height: 24 })
+    expect(labelStrip('Senhor dos Anéis', 84, 96)).toMatchObject({ size: 12, height: 36, lines: ['Senhor dos', 'Anéis'] })
+    expect(labelStrip('Senhor dos Anéis', 50, 60).lines).toHaveLength(1)
+  })
 })
 
 describe('cor', () => {

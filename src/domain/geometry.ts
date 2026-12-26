@@ -1,4 +1,4 @@
-import type { CardArrange, CardShape, Fit } from './model'
+import type { CardArrange, CardLabel, CardShape, CardStyle, Fit } from './model'
 
 export interface Rect { x: number; y: number; w: number; h: number }
 export interface Size { w: number; h: number }
@@ -69,14 +69,49 @@ export function placeImage(image: Size, box: Size, fit: Fit, focus: { x: number;
   return { x: (box.w - w) * focus.x + 0, y: (box.h - h) * focus.y + 0, w, h }
 }
 
-/** Tamanho de fonte para `text` caber em `width` sem quebrar palavra, entre `min` e `max`. */
-export function fitFont(text: string, width: number, height: number, min = 13, max = 30): number {
-  const words = text.trim().split(/\s+/)
-  const longest = Math.max(1, ...words.map((word) => [...word].length))
-  const lines = Math.max(1, Math.min(words.length, Math.ceil([...text].length / Math.max(longest, 8))))
-  const byWidth = width / (longest * 0.64)
-  const byHeight = height / (lines * 1.15)
-  return Math.round(Math.max(min, Math.min(max, byWidth, byHeight)))
+const NARROW = /[\sijlftr.,:;'|!()[\]I1]/
+const WIDE = /[mwMW@%—]/
+/** Largura aproximada em DM Sans semibold. Pura de propósito: quadro e exportação precisam quebrar no mesmo lugar. */
+export function textWidth(text: string, size: number): number {
+  let units = 0
+  for (const letter of text) units += NARROW.test(letter) ? 0.33 : WIDE.test(letter) ? 0.86 : /\p{Lu}/u.test(letter) ? 0.68 : /\p{Extended_Pictographic}/u.test(letter) ? 1.2 : 0.56
+  return units * size
+}
+
+/** Quebra por palavra; só parte a palavra que não cabe sozinha. */
+export function wrapText(text: string, width: number, size: number): string[] {
+  const lines: string[] = []
+  let line = ''
+  for (const word of text.trim().split(/\s+/)) {
+    const joined = line ? `${line} ${word}` : word
+    if (textWidth(joined, size) <= width) { line = joined; continue }
+    if (line) lines.push(line)
+    line = ''
+    for (const letter of word) {
+      if (line && textWidth(line + letter, size) > width) { lines.push(line); line = '' }
+      line += letter
+    }
+  }
+  if (line) lines.push(line)
+  return lines
+}
+
+export interface FittedText { size: number; lines: string[] }
+
+/** Maior tamanho em que o texto cabe na caixa sem partir palavra. No mínimo, parte e termina em reticências. */
+export function fitText(text: string, width: number, height: number, min: number, max: number): FittedText {
+  const longest = text.trim().split(/\s+/).reduce((a, b) => (textWidth(b, 1) > textWidth(a, 1) ? b : a), '')
+  for (let size = max; size > min; size--) {
+    if (textWidth(longest, size) > width) continue
+    const lines = wrapText(text, width, size)
+    if (lines.length * size * 1.12 <= height) return { size, lines }
+  }
+  const lines = wrapText(text, width, min)
+  const room = Math.max(1, Math.floor(height / (min * 1.12)))
+  if (lines.length <= room) return { size: min, lines }
+  let last = lines[room - 1]!
+  while (last && textWidth(`${last}…`, min) > width) last = last.slice(0, -1).trimEnd()
+  return { size: min, lines: [...lines.slice(0, room - 1), `${last}…`] }
 }
 
 export interface FlowItem { w: number; h: number }
@@ -98,4 +133,37 @@ export function flow(items: FlowItem[], width: number, gap: number): { positions
     rowHeight = Math.max(rowHeight, item.h)
   }
   return { positions, height: y + rowHeight }
+}
+
+/* ——— Medidas do cartão, iguais no quadro e na imagem exportada ——— */
+
+/** Nome embaixo do cartão: até duas linhas. */
+export const BELOW_HEIGHT = 36
+export const LABEL_FONT = 13
+export const BADGE_HEIGHT = 20
+
+/** Círculo cortaria a faixa, então o nome desce. Sem imagem nem emoji, o nome já é o próprio cartão. */
+export function labelPlacement(style: Pick<CardStyle, 'label' | 'shape'>, name: string, hasFace: boolean): CardLabel {
+  if (!name || !hasFace) return 'none'
+  return style.label === 'overlay' && style.shape === 'circle' ? 'below' : style.label
+}
+
+export interface Strip extends FittedText { height: number }
+
+/** Faixa do nome no pé do cartão: uma linha, ou duas quando o nome pede e o cartão aguenta. */
+export function labelStrip(name: string, width: number, cardHeight: number): Strip {
+  for (const size of [LABEL_FONT, LABEL_FONT - 1]) if (textWidth(name, size) <= width) return { size, lines: [name], height: 24 }
+  const size = LABEL_FONT - 1
+  if (cardHeight < 72) return { size, lines: [name], height: 24 }
+  const [first = '', ...rest] = wrapText(name, width, size)
+  return { size, lines: [first, rest.join(' ')], height: 36 }
+}
+
+/** Raio de dentro acompanha o de fora. */
+export function cardRadius(theme: { radius: number; cardGap: number }): number {
+  return theme.radius ? Math.max(6, theme.radius - theme.cardGap) : 0
+}
+
+export function rowPadding(theme: { cardGap: number }): number {
+  return Math.max(6, theme.cardGap)
 }

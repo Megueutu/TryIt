@@ -24,7 +24,7 @@ describe('.tierlist', () => {
     expect(list.tiers[0]!.items).toEqual(['x'])
     expect(list.pool).toEqual(['y'])
     expect(list.items.y!.name).toBe('Y')
-    expect(list.theme.cardSize).toBe(88)
+    expect(list.theme.cardSize).toBe(96)
   })
 
   it('avisa quando falta imagem, sem perder o item', () => {

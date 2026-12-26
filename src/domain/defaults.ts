@@ -13,7 +13,7 @@ export const DEFAULT_CARD: CardStyle = {
 export const DEFAULT_THEME: ListTheme = {
   preset: 'auto', background: '', surface: '', line: '', text: '',
   pattern: 'dots', font: 'dm-sans', labelStyle: 'block',
-  labelWidth: 96, lineWidth: 2, radius: 14, rowGap: 8, cardGap: 8, cardSize: 88,
+  labelWidth: 96, lineWidth: 2, radius: 14, rowGap: 8, cardGap: 8, cardSize: 96,
 }
 
 export const EMPTY_VALUE: Record<FieldType, FieldValue> = {

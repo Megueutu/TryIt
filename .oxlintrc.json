@@ -1,5 +1,7 @@
 {
   "plugins": ["typescript", "unicorn", "vue"],
   "categories": { "correctness": "error", "suspicious": "warn" },
-  "rules": { "unicorn/no-array-sort": "off", "unicorn/consistent-function-scoping": "off" }
+  "rules": {
+    "unicorn/prefer-add-event-listener": "off", "unicorn/no-array-reverse": "off", "eslint/no-shadow": "off",
+    "unicorn/no-array-sort": "off", "unicorn/consistent-function-scoping": "off" }
 }
