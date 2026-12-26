@@ -15,6 +15,7 @@ Vue 3 + TypeScript + Vite. Dados no navegador (IndexedDB). Deploy estático na C
 | `src/features` | Quadro, item, personalização, exportação, biblioteca, ajustes, menus. |
 | `tests` | `unit` (Vitest) e `e2e` (Playwright). |
 | `tools` | Capturas de tela, auditoria visual, ícones. |
+| `labs/identity` | 15 tentativas de identidade em HTML puro, fora do build. Ver `docs/identity.md`. |
 
 Leia antes de mexer: [`docs/spec.md`](docs/spec.md) (produto), [`DESIGN.md`](DESIGN.md) (visual), [`docs/tech.md`](docs/tech.md) (arquitetura), [`docs/format.md`](docs/format.md) (arquivo). O estado do trabalho está em [`docs/roadmap.md`](docs/roadmap.md) e o porquê das escolhas em [`docs/decisions.md`](docs/decisions.md).
 

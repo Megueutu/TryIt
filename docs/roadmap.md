@@ -16,6 +16,7 @@ Estado do trabalho. Terminou, marque. Descobriu, acrescente. A skill `feature-lo
 
 ## Agora
 
+- [ ] Nova identidade: 15 tentativas prontas em `labs/identity`, falta a escolha. Depois, `DESIGN.md`, `src/design` e exportação (ver [`identity.md`](identity.md))
 - [ ] Duas abas na mesma lista: hoje a última a salvar vence. Avisar com `BroadcastChannel`
 - [ ] Conferir em iPhone e Android de verdade: arraste, teclado aberto sobre a ficha, copiar imagem no Safari
 - [ ] Leitor de tela de ponta a ponta (NVDA, VoiceOver)

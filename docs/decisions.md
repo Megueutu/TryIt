@@ -63,3 +63,13 @@
 | 30 | Rolar na borda durante o arraste? | Só depois de 250ms parado nela | Quem vem do banco cruza a borda de baixo sempre, e o quadro fugia | Rolar na hora |
 | 31 | Quadro e exportação quebram texto igual? | Sim, com largura estimada no domínio | Medir em cada um dava quebras diferentes | `text-wrap` do CSS |
 | 32 | Versão do `wrangler`? | Fixa em `deploy/package.json`, com Node 24 no `.node-version` | Solta, ela muda sozinha: a 4.177 já se recusa a rodar com Node 22.16. Precaução, não conserto | `npx wrangler@4` solto |
+
+## Nova identidade (em aberto)
+
+| # | Pergunta | Escolha | Por quê | Descartado |
+|---|---|---|---|---|
+| 33 | "Papel e tinta" fica? | Não. Segue no ar só até a próxima ser escolhida | Reprovada: tem cara de aplicativo, não de site | Ajustar cores da atual |
+| 34 | Como comparar direções? | 15 tentativas com o mesmo conteúdo e o quadro funcionando, trocadas por um botão | Dá para julgar no celular, usando, e não só olhando | Pranchas estáticas, 15 links |
+| 35 | O que muda entre elas? | O layout e a metáfora. Cor e fonte vêm depois | Trocar só a paleta daria 15 vezes o mesmo app | Um layout com 15 temas |
+| 36 | O que o TierIt tem de só dele? | Um elenco que reage à tier: S de coroa, D chorando | É o que fez o GitByBit fechar o visual: personagem próprio | Ícones e fotos genéricas |
+| 37 | Mexer no site já? | Não. O laboratório fica em `labs/`, fora do build | Push na `main` publica, e a escolha ainda é da pessoa | Trocar o site a cada tentativa |
